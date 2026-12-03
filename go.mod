@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/caelyreth/untie v0.5.1
 	github.com/ebitengine/purego v0.11.3
-	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203125454-d5b6c7246029
+	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203151709-5c4bbe35ba97
 	golang.org/x/image v0.48.0
 )
 

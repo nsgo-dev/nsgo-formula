@@ -13,7 +13,6 @@ import (
 	"github.com/ebitengine/purego"
 	"github.com/nsgo-dev/nsgo/base/textview"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/nsgo/internal/platform/apple"
 	"github.com/nsgo-dev/nsgo/nsgotest"
 )
 
@@ -50,7 +49,7 @@ func TestWatchFormulaMemory(t *testing.T) {
 		runtime.GC()
 		var m runtime.MemStats
 		runtime.ReadMemStats(&m)
-		footprint, ok := apple.ProcessMemory()
+		footprint, ok := nsgotest.ProcessMemory()
 		if !ok {
 			t.Fatal("proc_pid_rusage failed")
 		}
@@ -89,7 +88,7 @@ func TestWatchFormulaMemory(t *testing.T) {
 			var stats runtime.MemStats
 			runtime.ReadMemStats(&stats)
 			peakHeap.Store(max(peakHeap.Load(), stats.HeapAlloc))
-			if footprint, ok := apple.ProcessMemory(); ok {
+			if footprint, ok := nsgotest.ProcessMemory(); ok {
 				peakFootprint.Store(max(peakFootprint.Load(), footprint))
 			}
 			select {
