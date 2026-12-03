@@ -1,0 +1,10 @@
+# The nsgo tool's caches and build output
+.nsgo/
+/screenshots/
+/examples/*/dist/
+
+# Files operating systems generate
+.DS_Store
+._*
+Thumbs.db
+desktop.ini

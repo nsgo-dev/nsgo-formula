@@ -1,0 +1,12 @@
+name: Formulas
+id: dev.nsgo.formula.example
+version: 0.1.0
+
+dev:
+  # native: this machine's backend; web: the browser; ios: a connected iPhone; ios_simulator; android: a connected device or emulator.
+  target: native
+  hot_reload: true
+
+build:
+  output: dist
+  targets: [macos_arm64, windows_x64, ios_simulator, android_arm64, web]
