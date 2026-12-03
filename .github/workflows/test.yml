@@ -1,0 +1,49 @@
+name: Test
+
+# Vets and tests every package on macOS: headless, in the native macOS host, and in Chrome, where fonts load in the formula Web Worker. It then vets the packages for every target the nsgo tool builds, watchOS, Android and the web among them.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Check and test (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Check
+        run: go tool nsgo check
+      - name: Test
+        run: go tool nsgo test
+      - name: Test on macOS
+        run: go tool nsgo test -target macos -screenshots screenshots/macos
+      - name: Test in the browser
+        run: go tool nsgo test -target web -screenshots screenshots/web
+      - name: Vet every target
+        run: go tool nsgo check -target all -jobs 4
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
